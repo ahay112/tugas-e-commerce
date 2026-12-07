@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - TokoKita</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header" style="background: var(--dark)">
+    <div class="header-inner">
+      <a href="admin.html" class="logo">⚙️ Admin TokoKita</a>
+      <nav class="top-nav">
+        <a href="index.html">Lihat Toko</a>
+        <a href="#" id="logout-top" class="hidden">Keluar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== Login ===== -->
+    <section id="login" class="panel login-box">
+      <h3>Login Admin</h3>
+      <form id="login-form">
+        <div class="field"><label for="user">Username</label><input id="user" autocomplete="username" required></div>
+        <div class="field"><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn-block">Masuk</button>
+        <p class="muted" style="margin-top:10px">Demo: <b>admin</b> / <b>admin123</b></p>
+      </form>
+    </section>
+
+    <!-- ===== Panel admin ===== -->
+    <section id="panel" class="hidden">
+      <div class="tabs">
+        <button class="tab active" data-tab="dashboard">📊 Dashboard</button>
+        <button class="tab" data-tab="produk">🏷️ Produk</button>
+        <button class="tab" data-tab="penjualan">🧾 Penjualan</button>
+        <button class="tab" id="logout">🚪 Keluar</button>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="tab-dashboard">
+        <div class="stats" id="stats"></div>
+        <div class="panel">
+          <h3>Produk Terlaris</h3>
+          <div id="terlaris"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="reset">Reset Semua Data Demo</button>
+      </div>
+
+      <!-- Produk -->
+      <div id="tab-produk" class="hidden">
+        <form class="panel" id="produk-form">
+          <h3 id="form-title">Tambah Produk</h3>
+          <input type="hidden" id="p-id">
+          <div class="field"><label for="p-nama">Nama Produk</label><input id="p-nama" required></div>
+          <div class="field"><label for="p-kategori">Kategori</label><input id="p-kategori" list="kategori-list" required><datalist id="kategori-list"></datalist></div>
+          <div class="field"><label for="p-harga">Harga (Rp)</label><input id="p-harga" type="number" min="0" required></div>
+          <div class="field"><label for="p-stok">Stok</label><input id="p-stok" type="number" min="0" required></div>
+          <div class="field"><label for="p-berat">Berat (gram)</label><input id="p-berat" type="number" min="1" required></div>
+          <div class="field"><label for="p-emoji">Ikon / Emoji</label><input id="p-emoji" maxlength="4" placeholder="🍩" required></div>
+          <div class="field"><label for="p-desk">Deskripsi</label><textarea id="p-desk" rows="2"></textarea></div>
+          <div class="actions">
+            <button class="btn">Simpan</button>
+            <button type="button" class="btn btn-outline" id="batal">Batal</button>
+          </div>
+        </form>
+        <div id="produk-list"></div>
+      </div>
+
+      <!-- Penjualan -->
+      <div id="tab-penjualan" class="hidden">
+        <div class="field">
+          <select id="filter-status"></select>
+        </div>
+        <div id="order-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html"><span class="ic">🏠</span>Produk</a>
+    <a href="keranjang.html"><span class="ic">🛒</span>Keranjang <span class="cart-badge" hidden>0</span></a>
+    <a href="pesanan.html"><span class="ic">📦</span>Pesanan</a>
+    <a href="admin.html" class="active"><span class="ic">⚙️</span>Admin</a>
+  </nav>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

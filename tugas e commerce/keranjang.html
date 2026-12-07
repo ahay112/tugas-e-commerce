@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang - TokoKita</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">🛍️ TokoKita</a>
+      <nav class="top-nav">
+        <a href="index.html">Produk</a>
+        <a href="keranjang.html" class="active">Keranjang <span class="cart-badge" hidden>0</span></a>
+        <a href="pesanan.html">Pesanan Saya</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Keranjang Belanja</h1>
+    <div class="two-col">
+      <div id="cart-list"></div>
+      <div class="summary" id="cart-summary"></div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html"><span class="ic">🏠</span>Produk</a>
+    <a href="keranjang.html" class="active"><span class="ic">🛒</span>Keranjang <span class="cart-badge" hidden>0</span></a>
+    <a href="pesanan.html"><span class="ic">📦</span>Pesanan</a>
+    <a href="admin.html"><span class="ic">⚙️</span>Admin</a>
+  </nav>
+
+  <script src="js/store.js"></script>
+  <script>
+    function renderCart() {
+      const products = Store.products();
+      // buang item yang produknya sudah dihapus admin
+      const cart = Store.cart().filter(i => products.some(p => p.id === i.id));
+      const list = document.getElementById('cart-list');
+      const summary = document.getElementById('cart-summary');
+
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="empty"><div class="big">🛒</div><p>Keranjang masih kosong</p><br>
+          <a href="index.html" class="btn">Mulai Belanja</a></div>`;
+        summary.classList.add('hidden');
+        return;
+      }
+
+      let subtotal = 0;
+      list.innerHTML = cart.map(i => {
+        const p = products.find(x => x.id === i.id);
+        subtotal += p.harga * i.qty;
+        return `
+          <div class="cart-item">
+            <div class="emoji">${esc(p.emoji)}</div>
+            <div class="info">
+              <strong>${esc(p.nama)}</strong>
+              <div class="price">${rupiah(p.harga)}</div>
+              <div class="qty">
+                <button data-act="minus" data-id="${esc(p.id)}">−</button>
+                <span>${i.qty}</span>
+                <button data-act="plus" data-id="${esc(p.id)}">+</button>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline" data-act="hapus" data-id="${esc(p.id)}">Hapus</button>
+          </div>`;
+      }).join('');
+
+      summary.classList.remove('hidden');
+      summary.innerHTML = `
+        <div class="row"><span>Total item</span><span>${cart.reduce((a, i) => a + i.qty, 0)}</span></div>
+        <div class="row total"><span>Subtotal</span><span>${rupiah(subtotal)}</span></div>
+        <br><a href="checkout.html" class="btn btn-block">Lanjut ke Checkout</a>`;
+    }
+
+    document.getElementById('cart-list').addEventListener('click', e => {
+      const { act, id } = e.target.dataset;
+      if (!act) return;
+      const cart = Store.cart();
+      const item = cart.find(i => i.id === id);
+      const prod = Store.products().find(p => p.id === id);
+      if (act === 'plus') {
+        if (item.qty >= prod.stok) return toast('Stok tidak mencukupi');
+        item.qty++;
+      }
+      if (act === 'minus') item.qty--;
+      Store.saveCart(cart.filter(i => i.qty > 0 && !(act === 'hapus' && i.id === id)));
+      renderCart();
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

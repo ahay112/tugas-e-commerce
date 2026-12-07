@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Saya - TokoKita</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">🛍️ TokoKita</a>
+      <nav class="top-nav">
+        <a href="index.html">Produk</a>
+        <a href="keranjang.html">Keranjang <span class="cart-badge" hidden>0</span></a>
+        <a href="pesanan.html" class="active">Pesanan Saya</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Pesanan Saya</h1>
+    <div id="orders"></div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html"><span class="ic">🏠</span>Produk</a>
+    <a href="keranjang.html"><span class="ic">🛒</span>Keranjang <span class="cart-badge" hidden>0</span></a>
+    <a href="pesanan.html" class="active"><span class="ic">📦</span>Pesanan</a>
+    <a href="admin.html"><span class="ic">⚙️</span>Admin</a>
+  </nav>
+
+  <script src="js/store.js"></script>
+  <script>
+    const highlightId = new URLSearchParams(location.search).get('id');
+
+    // QRIS tiruan (pola acak tapi tetap untuk tiap invoice)
+    function qrisDummy(seed) {
+      let x = [...seed].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0;
+      let cells = '';
+      for (let i = 0; i < 100; i++) {
+        x = (x * 1103515245 + 12345) >>> 0;
+        cells += `<span class="${(x >> 16) & 1 ? '' : 'w'}"></span>`;
+      }
+      return `<div class="qris">${cells}</div>`;
+    }
+
+    function infoBayar(o) {
+      if (o.status !== 'Menunggu Pembayaran') return '';
+      const tombol = `<button class="btn btn-success btn-block" data-paid="${o.id}">Saya Sudah Bayar</button>`;
+      if (o.pembayaran === 'va') return `
+        <div class="pay-box">
+          Transfer ke <b>Virtual Account BCA</b>:<br>
+          <span class="va">${o.va}</span><br>
+          Jumlah: <b>${rupiah(o.total)}</b>
+        </div>${tombol}`;
+      if (o.pembayaran === 'qris') return `
+        <div class="pay-box" style="text-align:center">
+          Scan QRIS berikut dengan GoPay / OVO / DANA:
+          ${qrisDummy(o.id)}
+          Jumlah: <b>${rupiah(o.total)}</b>
+        </div>${tombol}`;
+      return '';
+    }
+
+    function renderOrders() {
+      const orders = Store.orders();
+      const el = document.getElementById('orders');
+      if (orders.length === 0) {
+        el.innerHTML = `<div class="empty"><div class="big">📦</div><p>Belum ada pesanan</p></div>`;
+        return;
+      }
+      el.innerHTML = orders.map(o => `
+        <article class="order ${o.id === highlightId ? 'highlight' : ''}" id="${o.id}">
+          <div class="order-head">
+            <div>
+              <div class="order-id">${o.id}</div>
+              <div class="muted">${formatTanggal(o.tanggal)}</div>
+            </div>
+            <span class="badge ${statusClass(o.status)}">${o.status}</span>
+          </div>
+          ${o.items.map(i => `<div class="row"><span>${esc(i.emoji)} ${esc(i.nama)} ×${i.qty}</span><span>${rupiah(i.harga * i.qty)}</span></div>`).join('')}
+          <div class="row muted"><span>Ongkir (${esc(o.ekspedisi)})</span><span>${rupiah(o.ongkir)}</span></div>
+          <div class="row total"><span>Total</span><span>${rupiah(o.total)}</span></div>
+          <p class="muted">Pembayaran: ${PEMBAYARAN.find(p => p.id === o.pembayaran).nama}</p>
+          ${o.resi ? `<p class="muted">No. Resi: <b>${esc(o.resi)}</b></p>` : ''}
+          ${infoBayar(o)}
+        </article>`).join('');
+    }
+
+    document.getElementById('orders').addEventListener('click', e => {
+      const id = e.target.dataset.paid;
+      if (!id) return;
+      const orders = Store.orders();
+      orders.find(o => o.id === id).status = 'Menunggu Verifikasi';
+      Store.saveOrders(orders);
+      toast('Terima kasih! Pembayaran sedang diverifikasi admin.');
+      renderOrders();
+    });
+
+    renderOrders();
+    if (highlightId) {
+      toast('Pesanan berhasil dibuat!');
+      document.getElementById(highlightId)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

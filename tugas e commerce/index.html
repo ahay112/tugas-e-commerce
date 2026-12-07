@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKita - Belanja Produk UMKM</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">🛍️ TokoKita</a>
+      <input id="search" class="search" type="search" placeholder="Cari produk...">
+      <nav class="top-nav">
+        <a href="index.html" class="active">Produk</a>
+        <a href="keranjang.html">Keranjang <span class="cart-badge" hidden>0</span></a>
+        <a href="pesanan.html">Pesanan Saya</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="banner">
+      <h2>Produk UMKM Pilihan 🎉</h2>
+      <p>Gratis ongkir ambil di toko • Bayar via Transfer, QRIS, atau COD</p>
+    </section>
+
+    <div class="chips" id="categories"></div>
+    <div class="grid" id="products"></div>
+    <div class="empty hidden" id="no-result">
+      <div class="big">🔍</div>
+      <p>Produk tidak ditemukan</p>
+    </div>
+  </main>
+
+  <footer class="footer">© 2026 TokoKita — Tugas E-Commerce</footer>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="active"><span class="ic">🏠</span>Produk</a>
+    <a href="keranjang.html"><span class="ic">🛒</span>Keranjang <span class="cart-badge" hidden>0</span></a>
+    <a href="pesanan.html"><span class="ic">📦</span>Pesanan</a>
+    <a href="admin.html"><span class="ic">⚙️</span>Admin</a>
+  </nav>
+
+  <script src="js/store.js"></script>
+  <script src="js/produk.js"></script>
+</body>
+</html>

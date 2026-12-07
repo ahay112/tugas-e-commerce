@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - TokoKita</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">🛍️ TokoKita</a>
+      <nav class="top-nav">
+        <a href="index.html">Produk</a>
+        <a href="keranjang.html" class="active">Keranjang <span class="cart-badge" hidden>0</span></a>
+        <a href="pesanan.html">Pesanan Saya</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Checkout</h1>
+    <form id="checkout-form" class="two-col">
+      <div>
+        <section class="panel">
+          <h3>1. Data Penerima</h3>
+          <div class="field"><label for="nama">Nama Lengkap</label><input id="nama" required></div>
+          <div class="field"><label for="hp">No. HP / WhatsApp</label><input id="hp" type="tel" pattern="[0-9+]{9,15}" required></div>
+          <div class="field"><label for="alamat">Alamat Lengkap</label><textarea id="alamat" rows="3" required></textarea></div>
+        </section>
+
+        <section class="panel">
+          <h3>2. Ekspedisi Pengiriman</h3>
+          <div id="ekspedisi"></div>
+        </section>
+
+        <section class="panel">
+          <h3>3. Metode Pembayaran</h3>
+          <div id="pembayaran"></div>
+        </section>
+      </div>
+
+      <aside class="summary" id="ringkasan"></aside>
+    </form>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html"><span class="ic">🏠</span>Produk</a>
+    <a href="keranjang.html" class="active"><span class="ic">🛒</span>Keranjang <span class="cart-badge" hidden>0</span></a>
+    <a href="pesanan.html"><span class="ic">📦</span>Pesanan</a>
+    <a href="admin.html"><span class="ic">⚙️</span>Admin</a>
+  </nav>
+
+  <script src="js/store.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
