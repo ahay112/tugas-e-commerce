@@ -1,67 +1,145 @@
-# TokoKita — Website E-Commerce Sederhana
+# 🛍️ TokoKita
 
-Website toko online produk UMKM berbasis **HTML, CSS, dan JavaScript** (tanpa backend).
-Data produk, keranjang, dan pesanan disimpan di **localStorage** browser.
+Platform e-commerce untuk **produk UMKM pilihan**. Pelanggan bisa menjelajahi produk, mengisi keranjang, checkout 3 langkah, dan melacak pesanan. Pemilik toko mengelola produk, pesanan, dan kupon lewat panel admin.
 
-## Fitur
+🔗 **Demo langsung:** https://tugas-e-commerce.netlify.app/
 
-| Fitur | Keterangan | Halaman |
+> Proyek ini dibuat untuk **Tugas E-Commerce 2026**.
+
+---
+
+## ✨ Fitur Utama
+
+### Pelanggan
+- **Katalog produk** UMKM dengan kategori, pencarian, dan urutan (terlaris, harga, nama). Jika tidak ada yang cocok, tampil *"Produk tidak ditemukan"*.
+- **Detail produk** dalam jendela pop-up, lengkap dengan stok, berat, dan jumlah terjual.
+- **Keranjang geser (slide-out drawer)** dengan tombol tambah/kurang dan **notifikasi Urungkan (Undo)** saat produk ditambah atau dihapus.
+- **Daftar dan masuk akun.** Tamu wajib masuk atau mendaftar sebelum checkout.
+- **Checkout 3 langkah:** (1) alamat pengiriman, (2) pembayaran dan voucher, (3) konfirmasi pesanan.
+- **Pembayaran:** Transfer Bank, QRIS (contoh kode QR demo), dan COD.
+- **Pengiriman:** JNE, J&T Express, SiCepat, atau **ambil di toko (gratis ongkir)**. Ongkir dihitung dari berat belanja.
+- **Voucher/kupon** potongan persen atau nominal, dengan minimal belanja dan kuota.
+- **Pesanan Saya:** riwayat pesanan, **lacak dengan nomor invoice**, garis waktu status, nomor resi, unggah bukti bayar, dan pembatalan pesanan (stok dikembalikan otomatis).
+
+### Admin
+- **Login admin** dengan username dan password.
+- **Dashboard penjualan:** total penjualan, pesanan aktif, pesanan menunggu pembayaran, stok menipis, grafik 7 hari terakhir, dan **Produk Terlaris**.
+- **Manajemen produk (CRUD):** nama, kategori, harga (Rp), stok, berat (gram), ikon/emoji, dan deskripsi.
+- **Manajemen pesanan:** filter status, ubah status (Menunggu Pembayaran, Diproses, Dikirim, Selesai, Dibatalkan), isi **nomor resi**, dan lihat bukti pembayaran.
+- **Promo & Kupon:** buat, aktif/nonaktifkan, dan hapus kupon.
+- **Reset Semua Data Demo** untuk mengembalikan data contoh ke kondisi awal.
+
+### Tampilan
+- Mobile-first, responsif sampai layar desktop.
+- Animasi CSS, navbar yang otomatis tersembunyi saat menggulir ke bawah, dan dukungan *reduced motion*.
+
+---
+
+## 📄 Halaman
+
+Situs memakai *hash routing* sehingga berjalan di hosting statis (Netlify, GitHub Pages) tanpa pengaturan tambahan.
+
+| Halaman | Alamat | Keterangan |
 |---|---|---|
-| Produk | Katalog, filter kategori, pencarian, stok | `index.html` |
-| Penjualan | Keranjang, checkout, riwayat pesanan | `keranjang.html`, `checkout.html`, `pesanan.html` |
-| Pembayaran | Transfer Virtual Account, QRIS/E-Wallet, COD (simulasi) | `checkout.html`, `pesanan.html` |
-| Ekspedisi (opsional) | JNE, J&T, SiCepat, ambil di toko — ongkir dihitung dari berat | `checkout.html` |
-| Admin | Login, dashboard, tambah/edit/hapus produk, ubah status pesanan, input resi | `admin.html` |
+| Produk | `#/` | Beranda dan katalog produk |
+| Detail Produk | `#/produk/<id>` | Pop-up detail produk |
+| Keranjang | `#/keranjang` | Membuka keranjang geser |
+| Checkout | `#/checkout` | Checkout 3 langkah (wajib masuk) |
+| Pesanan Berhasil | `#/selesai/<invoice>` | Instruksi pembayaran setelah pesanan dibuat |
+| Pesanan Saya | `#/pesanan` | Riwayat dan pelacakan pesanan |
+| Admin | `#/admin` | Login dan panel pengelolaan toko |
 
-Login admin (demo): **admin / admin123**
+---
 
-## Teknis
+## 💳 Pembayaran
 
-- **Mobile-first UI** — CSS ditulis untuk layar HP dulu, lalu `@media (min-width: ...)` untuk tablet & desktop. Di HP ada navigasi bawah, di desktop navigasi atas.
-- **GitHub** — kode disimpan di repository GitHub.
-- **Netlify** — website di-hosting gratis di Netlify (file `netlify.toml` sudah disiapkan).
-- **YouTube** — video demo penggunaan website.
+| Metode | Keterangan |
+|---|---|
+| Transfer Bank | Transfer ke rekening contoh, lalu tandai sudah bayar (bukti opsional) |
+| QRIS | Kode QR contoh untuk demo, bukan untuk pembayaran sungguhan |
+| COD | Bayar di tempat saat barang diterima atau diambil |
 
-## Alur Penggunaan
+Voucher demo: `UMKM10` (diskon 10%, min. belanja Rp 50.000) dan `HEMAT5K` (potongan Rp 5.000, min. belanja Rp 30.000).
 
-1. Pembeli pilih produk → **+ Keranjang**
-2. Buka **Keranjang** → atur jumlah → **Lanjut ke Checkout**
-3. Isi data penerima, pilih **ekspedisi** dan **metode pembayaran** → **Buat Pesanan**
-4. Di **Pesanan Saya** muncul nomor VA / QRIS → klik **Saya Sudah Bayar**
-5. Admin login → tab **Penjualan** → ubah status: Diproses → Dikirim (isi resi) → Selesai
-6. Dashboard admin menampilkan pendapatan & produk terlaris
+---
 
-## Struktur Folder
+## 🔑 Akun Demo
+
+| Peran | Username | Password |
+|---|---|---|
+| Admin | `admin` | `admin123` |
+| Pembeli | `pembeli` | `pembeli123` |
+
+Akun ini hanya untuk keperluan demo tugas. Jangan dipakai di toko sungguhan.
+
+---
+
+## 🧰 Teknologi
+
+- **HTML, CSS, dan JavaScript** (tanpa framework, tanpa server, tanpa database)
+- **Penyimpanan data:** `localStorage` di browser (data demo hanya tersimpan di perangkat masing-masing)
+- **Hosting:** Netlify
+
+---
+
+## 🗂️ Struktur Proyek
 
 ```
-├── index.html        # katalog produk
-├── keranjang.html    # keranjang belanja
-├── checkout.html     # data penerima, ekspedisi, pembayaran
-├── pesanan.html      # riwayat & instruksi pembayaran
-├── admin.html        # panel admin
-├── css/style.css     # gaya mobile-first
-├── js/store.js       # data & fungsi bersama (localStorage)
-├── js/produk.js      # logika katalog
-├── js/checkout.js    # logika checkout
-├── js/admin.js       # logika admin
-└── netlify.toml      # konfigurasi Netlify
+.
+├── index.html        # Kerangka halaman
+├── css/style.css     # Seluruh gaya tampilan
+└── js/
+    ├── data.js       # Data awal (produk, akun, kupon, pesanan contoh)
+    └── app.js        # Logika aplikasi (routing, keranjang, checkout, admin)
 ```
 
-## Cara Deploy ke Netlify
+---
 
-1. Push folder ini ke GitHub.
-2. Login ke [netlify.com](https://netlify.com) → **Add new site → Import an existing project** → pilih GitHub → pilih repository.
-3. Jika folder ini berada di dalam repository lain, isi **Base directory** dengan nama folder ini. Build command dikosongkan.
-4. Klik **Deploy** → website mendapat link `https://nama-situs.netlify.app`.
+## 🚀 Cara Menjalankan
 
-Cara cepat lain: buka [app.netlify.com/drop](https://app.netlify.com/drop) lalu drag & drop folder ini.
+Prasyarat: browser modern. Untuk server lokal, Node.js 18+ atau Python 3 (opsional).
 
-## Catatan
+1. Clone repositori ini:
+   ```bash
+   git clone https://github.com/<username-anda>/<nama-repo>.git
+   cd <nama-repo>
+   ```
+2. Buka `index.html` langsung di browser, **atau** jalankan server statis:
+   ```bash
+   npx serve .
+   # atau
+   python3 -m http.server 8000
+   ```
+3. Buka alamat yang tampil di terminal (misalnya `http://localhost:3000`).
 
-Ini adalah proyek tugas/demo: pembayaran hanya simulasi dan login admin tidak aman untuk produksi
-(tidak ada server/database). Data tersimpan per-browser, jadi pesanan yang dibuat di HP tidak terlihat di laptop.
+### Deploy ke Netlify
+1. Masuk ke Netlify, pilih **Add new site > Import an existing project**.
+2. Hubungkan repositori GitHub ini.
+3. Jika proyek ini berada di dalam folder (misalnya `tugas e commerce`), isi **Base directory** dengan nama folder itu. Biarkan perintah build kosong, lalu klik **Deploy**.
 
-## Link
+---
 
-- Website: _(isi link Netlify)_
-- Video demo YouTube: _(isi link YouTube)_
+## 👥 Tim Pengembang
+
+| No | Nama | NPM |
+|---|---|---|
+| 1 | Ahya Nur Wahyudin | 202343500534 |
+| 2 | Muhammad Ibnu Alfarizi | 202343500498 |
+| 3 | Nicolaus Yulian | 202343500428 |
+| 4 | Mochamad Iqbal Kasuma | 202343500504 |
+| 5 | Kamilnuri | 202343500456 |
+| 6 | Arya Firmansyah | 202343500453 |
+| 7 | Ilham Fidhiansyah | 202343500469 |
+| 8 | Rian Sunarto Putra | 202343500538 |
+
+---
+
+## 📌 Catatan
+
+- Seluruh data produk, akun, dan pesanan adalah **data demo** untuk keperluan tugas.
+- Karena memakai `localStorage`, akun dan pesanan yang dibuat di satu perangkat tidak muncul di perangkat lain.
+- Kata sandi demo disimpan apa adanya di browser. Untuk toko sungguhan, gunakan server dan database dengan kata sandi yang di-hash.
+
+---
+
+Hak Cipta © 2026 TokoKita, Tugas E-Commerce.
